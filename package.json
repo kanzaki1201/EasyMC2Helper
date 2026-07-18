@@ -1,0 +1,17 @@
+{
+  "name": "com.kanzaki1201.easy-mc2-helper",
+  "version": "1.0.0",
+  "displayName": "Easy MC2 Helper",
+  "description": "Editor helper for MagicaCloth 2: humanoid collider auto-generation, collider/cloth batch editing, symmetry copy, prebuild management, and binding maps that capture and restore full cloth setups. Requires the MagicaCloth 2 asset.",
+  "unity": "2021.3",
+  "author": {
+    "name": "malloc",
+    "url": "https://github.com/kanzaki1201"
+  },
+  "keywords": [
+    "unity",
+    "magicacloth",
+    "cloth",
+    "editor-tool"
+  ]
+}

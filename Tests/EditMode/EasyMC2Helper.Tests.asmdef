@@ -1,0 +1,21 @@
+{
+  "name": "EasyMC2Helper.Tests",
+  "rootNamespace": "EasyMC2Helper.Tests",
+  "references": [
+    "EasyMC2Helper"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "optionalUnityReferences": [
+    "TestAssemblies"
+  ],
+  "noEngineReferences": false
+}

@@ -1,0 +1,17 @@
+{
+  "name": "EasyMC2Helper",
+  "rootNamespace": "EasyMC2Helper",
+  "references": [
+    "MagicaClothV2",
+    "Unity.Mathematics"
+  ],
+  "includePlatforms": [],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": true,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}
