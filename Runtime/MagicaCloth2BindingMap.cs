@@ -78,8 +78,7 @@ namespace EasyMC2Helper
         [SerializeField] Vector3 localScale;
         [SerializeField] ClothProcess.ClothType clothType;
         [SerializeField] ReductionSettings reductionSetting;
-        // MC2 preset JSON (ClothSerializeData.ExportJson): gravity, damping, radius,
-        // constraints, wind, spring — same scope as MagicaCloth's own Save/Load preset.
+        // MC2 preset JSON, parameter blocks only — see ExportParameterJson.
         [SerializeField] string parameterJson;
         [SerializeField] List<TransformPathBinding> sourceRendererBindings = new List<TransformPathBinding>();
         [SerializeField] List<TransformPathBinding> rootBoneBindings = new List<TransformPathBinding>();
@@ -134,7 +133,7 @@ namespace EasyMC2Helper
                 localScale = transform.localScale,
                 clothType = data.clothType,
                 reductionSetting = data.reductionSetting?.Clone(),
-                parameterJson = data.ExportJson(),
+                parameterJson = ExportParameterJson(data),
                 selectionData = data2.selectionData?.Clone(),
                 preBuildEnabled = data2.preBuildData?.enabled ?? false,
                 preBuildBuildId = data2.preBuildData?.buildId,
@@ -148,6 +147,21 @@ namespace EasyMC2Helper
             CaptureTransforms(characterRoot, data.colliderCollisionConstraint.collisionBones, typeof(Transform), binding.collisionBoneBindings);
 
             return binding;
+        }
+
+        /// <summary>
+        /// Exports the cloth's simulation parameters as MC2 preset JSON (same scope as MagicaCloth's
+        /// own Save/Load preset). Exporting from a parameter-only copy keeps scene-object instanceID
+        /// stubs out of the JSON, so re-capturing an unchanged setup produces identical bytes across
+        /// editor sessions instead of dirtying the asset every click.
+        /// </summary>
+        static string ExportParameterJson(ClothSerializeData data)
+        {
+            var parameters = new ClothSerializeData();
+            parameters.Import(data);
+            // MC2's Import omits springConstraint; copy it so BoneSpring values are kept.
+            parameters.springConstraint = data.springConstraint.Clone();
+            return parameters.ExportJson();
         }
 
         static void CaptureTransforms<TComponent>(
