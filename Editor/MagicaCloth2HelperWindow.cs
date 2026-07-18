@@ -29,10 +29,10 @@ namespace EasyMC2Helper.Editor
                 "Re-scan the character for MagicaCloth components, colliders, and renderers.");
             public static readonly GUIContent CaptureMap = new GUIContent(
                 "Capture Map",
-                "Save the character's current MagicaCloth components, colliders, and references into the binding map, replacing its previous content.");
+                "Save the character's current MagicaCloth components, colliders, references, and simulation parameters (same scope as MagicaCloth's own presets) into the binding map, replacing its previous content.");
             public static readonly GUIContent RestoreMap = new GUIContent(
                 "Restore Map",
-                "Apply the binding map to the character. Missing objects and components are re-created; references are repaired by relative path, falling back to unique object names.");
+                "Apply the binding map to the character. Missing objects and components are re-created; references are repaired by relative path, falling back to unique object names. Saved simulation parameters overwrite the cloth's current values.");
             public static readonly GUIContent SelectAllColliders = new GUIContent(
                 "Select All Colliders",
                 "Select every MagicaCloth collider under the character in the Hierarchy.");

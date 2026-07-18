@@ -61,8 +61,9 @@ namespace EasyMC2Helper
     }
 
     /// <summary>
-    /// Captured state of one MagicaCloth component: object state, cloth settings, and every
-    /// reference (renderers, bones, colliders) stored as path bindings.
+    /// Captured state of one MagicaCloth component: object state, cloth settings, simulation
+    /// parameters (as MC2 preset JSON), and every reference (renderers, bones, colliders)
+    /// stored as path bindings.
     /// </summary>
     [Serializable]
     public sealed class MagicaCloth2ClothBinding
@@ -77,6 +78,9 @@ namespace EasyMC2Helper
         [SerializeField] Vector3 localScale;
         [SerializeField] ClothProcess.ClothType clothType;
         [SerializeField] ReductionSettings reductionSetting;
+        // MC2 preset JSON (ClothSerializeData.ExportJson): gravity, damping, radius,
+        // constraints, wind, spring — same scope as MagicaCloth's own Save/Load preset.
+        [SerializeField] string parameterJson;
         [SerializeField] List<TransformPathBinding> sourceRendererBindings = new List<TransformPathBinding>();
         [SerializeField] List<TransformPathBinding> rootBoneBindings = new List<TransformPathBinding>();
         [SerializeField] List<TransformPathBinding> colliderBindings = new List<TransformPathBinding>();
@@ -97,6 +101,7 @@ namespace EasyMC2Helper
         public Vector3 LocalScale => localScale;
         public ClothProcess.ClothType ClothType => clothType;
         public ReductionSettings ReductionSetting => reductionSetting;
+        public string ParameterJson => parameterJson;
         public IReadOnlyList<TransformPathBinding> SourceRendererBindings => sourceRendererBindings;
         public IReadOnlyList<TransformPathBinding> RootBoneBindings => rootBoneBindings;
         public IReadOnlyList<TransformPathBinding> ColliderBindings => colliderBindings;
@@ -129,6 +134,7 @@ namespace EasyMC2Helper
                 localScale = transform.localScale,
                 clothType = data.clothType,
                 reductionSetting = data.reductionSetting?.Clone(),
+                parameterJson = data.ExportJson(),
                 selectionData = data2.selectionData?.Clone(),
                 preBuildEnabled = data2.preBuildData?.enabled ?? false,
                 preBuildBuildId = data2.preBuildData?.buildId,

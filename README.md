@@ -7,7 +7,7 @@ Editor helper for [MagicaCloth 2](https://assetstore.unity.com/packages/tools/ph
 - Copy collider values to the mirrored side of the body
 - Assign renderers / root bones / colliders to cloth components in bulk
 - Toggle and create MagicaCloth prebuild data per component
-- Binding maps: capture a full cloth setup (components, references, reduction settings, prebuild) into an asset and restore it later — survives broken prefab references and re-imports
+- Binding maps: capture a full cloth setup (components, references, reduction settings, simulation parameters, prebuild) into an asset and restore it later — survives broken prefab references and re-imports
 
 ## Requirements
 
@@ -32,7 +32,7 @@ Manual: <https://kanzaki1201.github.io/malloc_public/EasyMC2Helper/quickstart>
 
 ## License
 
-VN3 license — free to use, redistribution prohibited. See the bundled license files.
+MIT — see [LICENSE.md](LICENSE.md).
 Free + donation: if the tool saves you time, a boost on the Booth page is appreciated.
 
 ## Feedback

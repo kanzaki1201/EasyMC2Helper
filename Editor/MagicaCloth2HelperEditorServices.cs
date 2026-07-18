@@ -347,6 +347,12 @@ namespace EasyMC2Helper.Editor
             var data = cloth.SerializeData;
             var data2 = cloth.GetSerializeData2();
 
+            // MC2 preset pathway: restores simulation parameters (gravity, damping, constraints,
+            // wind, spring) and validates them. Its import keeps reference/setup fields untouched;
+            // those are rebuilt from bindings below.
+            if (!string.IsNullOrEmpty(binding.ParameterJson))
+                data.ImportJson(binding.ParameterJson);
+
             data.clothType = binding.ClothType;
             data.reductionSetting = binding.ReductionSetting?.Clone() ?? new ReductionSettings();
             data.sourceRenderers.Clear();
