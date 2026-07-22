@@ -1,5 +1,7 @@
 # Easy MC2 Helper
 
+<img src="https://raw.githubusercontent.com/kanzaki1201/malloc_public/main/docs/EasyMC2Helper/assets/icon.png" width="140" align="right" alt="Easy MC2 Helper icon">
+
 日本語: [README_ja.md](README_ja.md)
 
 Editor helper for [MagicaCloth 2](https://assetstore.unity.com/packages/tools/physics/magica-cloth-2-242307): save and load your whole cloth setup — every cloth setting, collider, reference, and prebuild — as one asset, and restore it in one click after a broken prefab or re-import.

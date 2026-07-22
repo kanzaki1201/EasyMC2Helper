@@ -1,5 +1,7 @@
 # Easy MC2 Helper
 
+<img src="https://raw.githubusercontent.com/kanzaki1201/malloc_public/main/docs/EasyMC2Helper/assets/icon.png" width="140" align="right" alt="Easy MC2 Helper icon">
+
 English: [README.md](README.md)
 
 [MagicaCloth 2](https://assetstore.unity.com/packages/tools/physics/magica-cloth-2-242307) 用エディタ拡張:クロス設定・コライダー・参照・PreBuild データを丸ごとひとつのアセットに保存し、Prefab が壊れても再インポートしてもワンクリックで復元できます。
