@@ -19,7 +19,7 @@ English: [README.md](README.md)
 
 ## インストール
 
-**Booth (unitypackage):** ダウンロードした `.unitypackage` をプロジェクトにインポートします。 <!-- VERIFY: Booth item URL -->
+**[Booth](https://malloc5566.booth.pm/items/8388019) (unitypackage):** ダウンロードした `.unitypackage` をプロジェクトにインポートします。
 
 **Unity Package Manager (git URL):**
 
@@ -36,7 +36,6 @@ https://github.com/kanzaki1201/EasyMC2Helper.git
 ## ライセンス
 
 MIT — [LICENSE.md](LICENSE.md) 参照。
-無料+投げ銭:役に立ったら Booth ページでブーストしていただけると開発の励みになります。
 
 ## フィードバック
 

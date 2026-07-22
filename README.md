@@ -19,7 +19,7 @@ Editor helper for [MagicaCloth 2](https://assetstore.unity.com/packages/tools/ph
 
 ## Install
 
-**Booth (unitypackage):** import the downloaded `.unitypackage`. <!-- VERIFY: Booth item URL -->
+**[Booth](https://malloc5566.booth.pm/items/8388019) (unitypackage):** import the downloaded `.unitypackage`.
 
 **Unity Package Manager (git URL):**
 
@@ -36,7 +36,6 @@ Manual: <https://kanzaki1201.github.io/malloc_public/EasyMC2Helper/quickstart>
 ## License
 
 MIT — see [LICENSE.md](LICENSE.md).
-Free + donation: if the tool saves you time, a boost on the Booth page is appreciated.
 
 ## Feedback
 
