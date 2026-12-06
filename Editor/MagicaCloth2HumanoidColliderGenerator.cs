@@ -71,9 +71,10 @@ namespace EasyMC2Helper.Editor
             var run = new Run(animator, settings, output);
             var chest = run.FirstAvailable(HumanBodyBones.Chest, HumanBodyBones.UpperChest);
 
-            run.Segment(HumanBodyBones.Hips, HumanBodyBones.Spine, "Hips_Spine", settings.TorsoShape);
-            run.Segment(HumanBodyBones.Spine, chest, "Spine_Chest", settings.TorsoShape);
-            run.Segment(chest, HumanBodyBones.Neck, "Chest_Neck", settings.TorsoShape);
+            // Torso ends meet the legs and neck, which are much thinner than a torso radius.
+            run.Segment(HumanBodyBones.Hips, HumanBodyBones.Spine, "Hips_Spine", settings.TorsoShape, jointEnds: false);
+            run.Segment(HumanBodyBones.Spine, chest, "Spine_Chest", settings.TorsoShape, jointEnds: false);
+            run.Segment(chest, HumanBodyBones.Neck, "Chest_Neck", settings.TorsoShape, jointEnds: false);
             run.EndBone(HumanBodyBones.Head, HumanBodyBones.Neck, "Head", settings.HeadShape);
 
             run.Segment(HumanBodyBones.LeftUpperArm, HumanBodyBones.LeftLowerArm, "Left_UpperArm", settings.UpperArmShape);
@@ -140,7 +141,8 @@ namespace EasyMC2Helper.Editor
                 HumanBodyBones endBone,
                 string label,
                 MagicaCloth2HumanoidColliderShape shape,
-                float fallbackRadiusScale = 1f)
+                float fallbackRadiusScale = 1f,
+                bool jointEnds = true)
             {
                 var start = animator.GetBoneTransform(startBone);
                 var end = animator.GetBoneTransform(endBone);
@@ -168,7 +170,7 @@ namespace EasyMC2Helper.Editor
                     return;
                 }
 
-                if (!TryFitCapsule(start, points, boneAxis, true, out var fit))
+                if (!TryFitCapsule(start, points, boneAxis, jointEnds, out var fit))
                 {
                     var radius = boneLength * FallbackCapsuleRadius * fallbackRadiusScale;
                     fit = new CapsuleFit
