@@ -2,7 +2,8 @@
   "name": "EasyMC2Helper.Tests",
   "rootNamespace": "EasyMC2Helper.Tests",
   "references": [
-    "EasyMC2Helper"
+    "EasyMC2Helper",
+    "EasyMC2Helper.Editor"
   ],
   "includePlatforms": [
     "Editor"

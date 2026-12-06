@@ -50,15 +50,6 @@ namespace EasyMC2Helper.Editor
             public static readonly GUIContent OverwriteExisting = new GUIContent(
                 "Overwrite Existing",
                 "Regenerate colliders this tool created earlier (MC2H_ prefix), resetting their size and placement. Disable to only add missing colliders and keep manual tweaks.");
-            public static readonly GUIContent CapsuleRadiusMultiplier = new GUIContent(
-                "Capsule Radius",
-                "Capsule radius as a fraction of the bone segment length.");
-            public static readonly GUIContent SphereRadiusMultiplier = new GUIContent(
-                "Sphere Radius",
-                "Sphere radius as a fraction of the distance to the neighboring bone.");
-            public static readonly GUIContent LengthMultiplier = new GUIContent(
-                "Length",
-                "Multiplier on the bone segment length used for capsule length.");
             public static readonly GUIContent MinimumRadius = new GUIContent(
                 "Minimum Radius",
                 "Lower bound for any generated collider radius, in meters. Prevents degenerate colliders on very short bones.");
@@ -91,7 +82,7 @@ namespace EasyMC2Helper.Editor
                 "Collider shape for finger segments. Only used when Include Fingers is on.");
             public static readonly GUIContent CreateHumanoidColliders = new GUIContent(
                 "Create / Update Humanoid Colliders",
-                "Generate MC2H_ colliders on the humanoid skeleton using the settings above. Existing MC2H_ colliders are updated when Overwrite Existing is on.");
+                "Generate MC2H_ colliders on the humanoid skeleton, sized to the enabled skinned meshes (hair and MeshCloth source meshes excluded). Bones without skinned vertices get sizes proportional to the bone length. Existing MC2H_ colliders are updated when Overwrite Existing is on.");
 
             public static readonly GUIContent Select = new GUIContent(
                 "Select",
@@ -217,9 +208,6 @@ namespace EasyMC2Helper.Editor
         [SerializeField] int tab;
         [SerializeField] bool includeFingerColliders;
         [SerializeField] bool overwriteGeneratedColliders = true;
-        [SerializeField] float capsuleRadiusMultiplier = 0.12f;
-        [SerializeField] float sphereRadiusMultiplier = 0.18f;
-        [SerializeField] float lengthMultiplier = 1.0f;
         [SerializeField] float minimumRadius = 0.015f;
         [SerializeField] MagicaCloth2HumanoidColliderShape torsoShape = MagicaCloth2HumanoidColliderShape.Capsule;
         [SerializeField] MagicaCloth2HumanoidColliderShape headShape = MagicaCloth2HumanoidColliderShape.Sphere;
@@ -228,7 +216,7 @@ namespace EasyMC2Helper.Editor
         [SerializeField] MagicaCloth2HumanoidColliderShape handShape = MagicaCloth2HumanoidColliderShape.Sphere;
         [SerializeField] MagicaCloth2HumanoidColliderShape upperLegShape = MagicaCloth2HumanoidColliderShape.Capsule;
         [SerializeField] MagicaCloth2HumanoidColliderShape lowerLegShape = MagicaCloth2HumanoidColliderShape.Capsule;
-        [SerializeField] MagicaCloth2HumanoidColliderShape footShape = MagicaCloth2HumanoidColliderShape.Sphere;
+        [SerializeField] MagicaCloth2HumanoidColliderShape footShape = MagicaCloth2HumanoidColliderShape.Capsule;
         [SerializeField] MagicaCloth2HumanoidColliderShape fingerShape = MagicaCloth2HumanoidColliderShape.Capsule;
         [SerializeField] List<string> expandedBindingFoldouts = new List<string>();
 
@@ -532,9 +520,6 @@ namespace EasyMC2Helper.Editor
             EditorGUILayout.LabelField("Humanoid Auto Creation", EditorStyles.boldLabel);
             includeFingerColliders = EditorGUILayout.Toggle(Content.IncludeFingers, includeFingerColliders);
             overwriteGeneratedColliders = EditorGUILayout.Toggle(Content.OverwriteExisting, overwriteGeneratedColliders);
-            capsuleRadiusMultiplier = EditorGUILayout.Slider(Content.CapsuleRadiusMultiplier, capsuleRadiusMultiplier, 0.02f, 0.4f);
-            sphereRadiusMultiplier = EditorGUILayout.Slider(Content.SphereRadiusMultiplier, sphereRadiusMultiplier, 0.02f, 0.5f);
-            lengthMultiplier = EditorGUILayout.Slider(Content.LengthMultiplier, lengthMultiplier, 0.5f, 1.5f);
             minimumRadius = EditorGUILayout.Slider(Content.MinimumRadius, minimumRadius, 0.001f, 0.1f);
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Body Part Shapes", EditorStyles.boldLabel);
@@ -557,9 +542,6 @@ namespace EasyMC2Helper.Editor
                     {
                         IncludeFingers = includeFingerColliders,
                         OverwriteExisting = overwriteGeneratedColliders,
-                        CapsuleRadiusMultiplier = capsuleRadiusMultiplier,
-                        SphereRadiusMultiplier = sphereRadiusMultiplier,
-                        LengthMultiplier = lengthMultiplier,
                         MinimumRadius = minimumRadius,
                         TorsoShape = torsoShape,
                         HeadShape = headShape,
